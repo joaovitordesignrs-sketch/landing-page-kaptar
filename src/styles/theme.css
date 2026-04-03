@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  /* Dark Theme by Default */
+  --background: #050505;
+  --foreground: #ffffff;
+  
+  --card: #121214;
+  --card-foreground: #ffffff;
+  
+  --popover: #121214;
+  --popover-foreground: #ffffff;
+  
+  --primary: #CCFF00;
+  --primary-foreground: #000000;
+  
+  --secondary: #1E1E22;
+  --secondary-foreground: #ffffff;
+  
+  --muted: #27272A;
+  --muted-foreground: #A1A1AA;
+  
+  --accent: #CCFF00;
+  --accent-foreground: #000000;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  
+  --border: #27272A;
+  --input: #27272A;
+  
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --radius-lg: var(--radius);
+  
+  --image-grid-pattern: linear-gradient(to right, #27272a 1px, transparent 1px),
+                        linear-gradient(to bottom, #27272a 1px, transparent 1px);
+                        
+  --animate-shine: shine 3s linear infinite;
+  
+  @keyframes shine {
+    from { transform: translateX(0%); }
+    to { transform: translateX(200%); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary selection:text-black;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-size: 50px 50px;
+    background-image: var(--image-grid-pattern);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+  }
+}
